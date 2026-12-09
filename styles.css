@@ -750,12 +750,6 @@ button {
   }
 }
 
-@media (min-width: 960px) {
-  .article-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
 .article-card {
   display: flex;
   flex-direction: column;
