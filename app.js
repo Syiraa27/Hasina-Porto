@@ -73,4 +73,18 @@
       closeLightbox();
     }
   });
+
+  // Keep only one unmuted video playing audio at a time
+  const videos = document.querySelectorAll('.phone-screen video');
+  videos.forEach((vid) => {
+    vid.addEventListener('volumechange', () => {
+      if (!vid.muted) {
+        videos.forEach((other) => {
+          if (other !== vid) {
+            other.muted = true;
+          }
+        });
+      }
+    });
+  });
 })();
