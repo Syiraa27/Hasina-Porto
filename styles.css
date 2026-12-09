@@ -399,23 +399,125 @@ button {
   color: var(--blush);
 }
 
-/* Editorial Ticker Marquee */
-.marquee-strip {
+/* Static Brand Collaborations Medallion Grid (Never Moves) */
+.collab-band {
   margin-top: 40px;
+  padding: 28px 0;
+  border-top: 1px solid var(--border-light);
+  background-color: var(--wine-850);
+}
+
+.collab-heading {
+  margin: 0 0 18px;
+  text-align: center;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--blush);
+}
+
+.brand-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px 10px;
+}
+
+@media (min-width: 560px) {
+  .brand-grid {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 18px 14px;
+  }
+}
+
+.brand-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  text-align: center;
+}
+
+.brand-circle {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  overflow: hidden;
+  background-color: #ffffff;
+  border: 1px solid var(--border-light-strong);
+  transition: transform 180ms var(--spring-ease);
+}
+
+@media (min-width: 768px) {
+  .brand-circle {
+    width: 66px;
+    height: 66px;
+  }
+}
+
+.brand-item:hover .brand-circle {
+  transform: translateY(-2px);
+}
+
+.brand-circle img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.brand-item span {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--ink-light-muted);
+  line-height: 1.2;
+}
+
+/* Editorial Word Ticker (Pauseable) */
+.marquee-strip {
+  display: flex;
+  align-items: center;
   border-top: 1px solid var(--border-light);
   border-bottom: 1px solid var(--border-light);
   background-color: var(--wine-950);
+}
+
+.marquee-viewport {
+  flex: 1;
+  min-width: 0;
   overflow: hidden;
 }
 
 .marquee-track {
   display: flex;
   width: max-content;
-  animation: ticker-scroll 28s linear infinite;
+  animation: ticker-scroll 26s linear infinite;
 }
 
+.marquee-strip.is-paused .marquee-track,
 .marquee-strip:hover .marquee-track {
   animation-play-state: paused;
+}
+
+.marquee-toggle {
+  flex-shrink: 0;
+  min-width: 64px;
+  min-height: 44px;
+  padding: 0 14px;
+  background-color: var(--wine-900);
+  border: 0;
+  border-left: 1px solid var(--border-light);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--blush);
+}
+
+.marquee-toggle:hover {
+  background-color: var(--wine-800);
 }
 
 .marquee-group {
@@ -526,6 +628,17 @@ button {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: filter 1.25s var(--spring-ease), transform 1.25s var(--spring-ease);
+}
+
+.niche-photo[data-develop]:not(.is-developed) img {
+  filter: grayscale(0.75) contrast(0.9) brightness(0.92);
+  transform: scale(1.03);
+}
+
+.niche-photo.is-developed img {
+  filter: none;
+  transform: scale(1);
 }
 
 .spec-index {
@@ -799,25 +912,17 @@ button {
   justify-content: center;
 }
 
-.tilted-phone {
+.case-phone {
   width: 205px;
-  transform: rotate(2.5deg);
-  transition: transform 360ms var(--spring-ease);
+  transition: transform 280ms var(--spring-ease);
 }
 
-.case-row.is-reversed .tilted-phone {
-  transform: rotate(-2.5deg);
+.case-row:hover .case-phone {
+  transform: translateY(-2px);
 }
 
-.case-row:hover .tilted-phone {
-  transform: rotate(0deg) scale(1.02);
-}
-
-@media (max-width: 767px) {
-  .tilted-phone,
-  .case-row.is-reversed .tilted-phone {
-    transform: rotate(0deg);
-  }
+.case-row:hover .case-phone .phone-screen img {
+  transform: scale(1.025);
 }
 
 /* Ivory Band 2: Editorial Articles & Credentials */
@@ -1095,18 +1200,6 @@ button {
   transform: translateY(20px) scale(0.97);
 }
 
-[data-reveal] {
-  opacity: 0;
-  transform: translateY(22px);
-  transition: opacity 640ms var(--spring-ease), transform 640ms var(--spring-ease);
-  transition-delay: var(--reveal-delay, 0ms);
-}
-
-[data-reveal].is-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
 @keyframes sequence-enter {
   to {
     opacity: 1;
@@ -1122,9 +1215,10 @@ button {
     animation: none;
   }
   [data-enter],
-  [data-reveal] {
+  .niche-photo[data-develop]:not(.is-developed) img {
     opacity: 1;
     transform: none;
+    filter: none;
     animation: none;
     transition: none;
   }

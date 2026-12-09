@@ -26,8 +26,8 @@
   );
   updateScrollProgress();
 
-  // 2. Scroll-triggered section reveals + tabular metric count-up
-  const revealEls = document.querySelectorAll('[data-reveal]');
+  // 2. Film-develop moment + tabular metric count-up
+  const developEls = document.querySelectorAll('[data-develop]');
   const countEls = document.querySelectorAll('[data-count-to]');
 
   function animateCounter(el) {
@@ -50,7 +50,6 @@
 
     function step(now) {
       const t = Math.min(1, (now - start) / duration);
-      // Smooth cubic ease-out inspired by Remotion interpolate easing
       const eased = 1 - Math.pow(1 - t, 3);
       const current = target * eased;
       const formatted = current.toFixed(decimals);
@@ -63,19 +62,19 @@
   }
 
   if ('IntersectionObserver' in window && !prefersReduced) {
-    const revealObserver = new IntersectionObserver(
+    const developObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            revealObserver.unobserve(entry.target);
+            entry.target.classList.add('is-developed');
+            developObserver.unobserve(entry.target);
           }
         });
       },
-      { threshold: 0.12, rootMargin: '0px 0px -32px 0px' }
+      { threshold: 0.25 }
     );
 
-    revealEls.forEach((el) => revealObserver.observe(el));
+    developEls.forEach((el) => developObserver.observe(el));
 
     const countObserver = new IntersectionObserver(
       (entries) => {
@@ -91,8 +90,20 @@
 
     countEls.forEach((el) => countObserver.observe(el));
   } else {
-    revealEls.forEach((el) => el.classList.add('is-visible'));
+    developEls.forEach((el) => el.classList.add('is-developed'));
     countEls.forEach((el) => animateCounter(el));
+  }
+
+  // Marquee pause/play toggle for accessibility
+  const marqueeStrip = document.querySelector('.marquee-strip');
+  const marqueeToggle = document.getElementById('marquee-toggle');
+  if (marqueeStrip && marqueeToggle) {
+    marqueeToggle.addEventListener('click', () => {
+      const paused = marqueeStrip.classList.toggle('is-paused');
+      marqueeToggle.setAttribute('aria-pressed', paused ? 'true' : 'false');
+      marqueeToggle.textContent = paused ? 'Putar' : 'Jeda';
+      marqueeToggle.setAttribute('aria-label', paused ? 'Putar teks berjalan' : 'Jeda teks berjalan');
+    });
   }
 
   // 3. Showcase category filtering
