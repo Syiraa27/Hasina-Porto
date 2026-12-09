@@ -156,6 +156,48 @@
         </h2>
       </div>
 
+      <!-- Video Highlight Preview: MP4 vs TikTok Embed -->
+      <div class="video-preview-grid" aria-label="Preview video highlight">
+        <article class="video-preview-card">
+          <div class="phone-bezel video-preview-phone">
+            <div class="phone-notch" aria-hidden="true"></div>
+            <div class="phone-screen">
+              <video autoplay muted loop playsinline controls preload="metadata" poster="assets/img/snap_tt1.webp">
+                <source src="assets/video/1b_vt.mp4" type="video/mp4">
+              </video>
+            </div>
+          </div>
+          <div class="video-preview-info">
+            <span class="phone-tag">Opsi 1 · MP4 Langsung (678 KB)</span>
+            <h3 class="video-preview-title">Putar Otomatis Bersih (Tanpa Watermark)</h3>
+            <p class="video-preview-desc">
+              Video dari Google Drive (<code>1B VT.mp4</code>) diputar otomatis secara halus tanpa suara saat halaman dibuka. HRD bisa ketuk untuk menyalakan audio atau memperbesar layar tanpa keluar dari website.
+            </p>
+          </div>
+        </article>
+
+        <article class="video-preview-card">
+          <div class="phone-bezel video-preview-phone">
+            <div class="phone-notch" aria-hidden="true"></div>
+            <div class="phone-screen">
+              <iframe
+                src="https://www.tiktok.com/player/v1/7699821199072693525?embed_from=oembed&amp;music_info=1&amp;description=1&amp;autoplay=1&amp;muted=1"
+                title="Preview Embed TikTok Hasina"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; fullscreen; gyroscope; picture-in-picture; web-share"
+                allowfullscreen
+                loading="lazy"></iframe>
+            </div>
+          </div>
+          <div class="video-preview-info">
+            <span class="phone-tag">Opsi 2 · Link Embed TikTok</span>
+            <h3 class="video-preview-title">Widget Player Resmi TikTok</h3>
+            <p class="video-preview-desc">
+              Ditarik langsung dari link TikTok (<code>@squiddyyyy_</code>). Tidak membebani ukuran repo GitHub, namun membawa tampilan UI player TikTok dan kecepatan muatnya bergantung koneksi ke server TikTok.
+            </p>
+          </div>
+        </article>
+      </div>
+
       <div class="filter-bar" role="tablist" aria-label="Filter karya konten">
         <button class="filter-tab is-active" type="button" role="tab" aria-selected="true" data-filter="all">Semua (8)</button>
         <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="sosmed">TikTok &amp; Reels</button>

@@ -567,16 +567,75 @@ button {
   background-color: #19090c;
 }
 
-.phone-screen img {
+.phone-screen img,
+.phone-screen video,
+.phone-screen iframe {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center top;
+  border: 0;
+  display: block;
   transition: transform 250ms ease;
 }
 
 .phone-card:hover .phone-screen img {
   transform: scale(1.02);
+}
+
+/* Video Highlight Preview Comparison */
+.video-preview-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin-bottom: 26px;
+}
+
+@media (min-width: 768px) {
+  .video-preview-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+}
+
+.video-preview-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 18px;
+  padding: 16px;
+}
+
+.video-preview-phone {
+  width: 100%;
+  max-width: 240px;
+}
+
+.video-preview-info {
+  text-align: center;
+}
+
+.video-preview-title {
+  margin: 4px 0 6px;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.video-preview-desc {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--ink-secondary);
+  line-height: 1.5;
+}
+
+.video-preview-desc code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.76rem;
+  color: var(--accent-blush);
 }
 
 .phone-caption {
