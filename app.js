@@ -94,18 +94,6 @@
     countEls.forEach((el) => animateCounter(el));
   }
 
-  // Marquee pause/play toggle for accessibility
-  const marqueeStrip = document.querySelector('.marquee-strip');
-  const marqueeToggle = document.getElementById('marquee-toggle');
-  if (marqueeStrip && marqueeToggle) {
-    marqueeToggle.addEventListener('click', () => {
-      const paused = marqueeStrip.classList.toggle('is-paused');
-      marqueeToggle.setAttribute('aria-pressed', paused ? 'true' : 'false');
-      marqueeToggle.textContent = paused ? 'Putar' : 'Jeda';
-      marqueeToggle.setAttribute('aria-label', paused ? 'Putar teks berjalan' : 'Jeda teks berjalan');
-    });
-  }
-
   // 3. Showcase category filtering
   const filterTabs = document.querySelectorAll('.filter-tab');
   const cards = document.querySelectorAll('.phone-card');
@@ -151,20 +139,44 @@
     });
   });
 
-  // 5. Responsive Bottom Sheet / Lightbox modal
+  // 5. Responsive Bottom Sheet / Lightbox modal (Images & CV PDF)
   const lightbox = document.getElementById('lightbox');
+  const lightboxDialog = document.getElementById('lightbox-dialog');
   const lightboxImg = document.getElementById('lightbox-img');
+  const lightboxFrame = document.getElementById('lightbox-frame');
   const lightboxTitle = document.getElementById('lightbox-title');
   const lightboxCaption = document.getElementById('lightbox-caption');
+  const lightboxExternal = document.getElementById('lightbox-external');
   const closeBtn = document.getElementById('lightbox-close');
   let lastTrigger = null;
 
-  function openLightbox(src, title, caption, triggerEl) {
+  function openLightbox({ type, src, externalHref, title, caption, triggerEl }) {
     lastTrigger = triggerEl || null;
-    lightboxImg.src = src;
-    lightboxImg.alt = title;
     lightboxTitle.textContent = title;
     lightboxCaption.textContent = caption;
+
+    if (type === 'pdf') {
+      lightboxDialog.classList.add('is-doc');
+      lightboxImg.hidden = true;
+      lightboxImg.src = '';
+      lightboxFrame.src = src;
+      lightboxFrame.hidden = false;
+      if (externalHref) {
+        lightboxExternal.href = externalHref;
+        lightboxExternal.hidden = false;
+      } else {
+        lightboxExternal.hidden = true;
+      }
+    } else {
+      lightboxDialog.classList.remove('is-doc');
+      lightboxFrame.hidden = true;
+      lightboxFrame.src = '';
+      lightboxExternal.hidden = true;
+      lightboxImg.src = src;
+      lightboxImg.alt = title;
+      lightboxImg.hidden = false;
+    }
+
     lightbox.hidden = false;
     document.body.style.overflow = 'hidden';
     closeBtn.focus();
@@ -172,7 +184,12 @@
 
   function closeLightbox() {
     lightbox.hidden = true;
+    lightboxDialog.classList.remove('is-doc');
     lightboxImg.src = '';
+    lightboxImg.hidden = true;
+    lightboxFrame.src = '';
+    lightboxFrame.hidden = true;
+    lightboxExternal.hidden = true;
     document.body.style.overflow = '';
     if (lastTrigger) {
       lastTrigger.focus();
@@ -182,12 +199,26 @@
 
   document.querySelectorAll('[data-lightbox-src]').forEach((el) => {
     el.addEventListener('click', () => {
-      openLightbox(
-        el.dataset.lightboxSrc,
-        el.dataset.lightboxTitle || 'Pratinjau Karya',
-        el.dataset.lightboxCaption || '',
-        el
-      );
+      openLightbox({
+        type: 'image',
+        src: el.dataset.lightboxSrc,
+        title: el.dataset.lightboxTitle || 'Pratinjau Karya',
+        caption: el.dataset.lightboxCaption || '',
+        triggerEl: el
+      });
+    });
+  });
+
+  document.querySelectorAll('[data-pdf-src]').forEach((el) => {
+    el.addEventListener('click', () => {
+      openLightbox({
+        type: 'pdf',
+        src: el.dataset.pdfSrc,
+        externalHref: el.dataset.pdfLink || '',
+        title: el.dataset.pdfTitle || 'Dokumen CV',
+        caption: el.dataset.pdfCaption || '',
+        triggerEl: el
+      });
     });
   });
 
