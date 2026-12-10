@@ -97,35 +97,24 @@ button {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  min-height: 46px;
+  min-height: 38px;
 }
 
 .brand-mark {
   font-family: 'Cormorant Garamond', Georgia, serif;
   font-style: italic;
-  font-size: 1.32rem;
+  font-size: 1.3rem;
   font-weight: 600;
   color: var(--ink-dark);
   white-space: nowrap;
   flex-shrink: 0;
 }
 
-.masthead-cv-btn {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 6px 14px;
-  border-radius: 999px;
-  background-color: var(--bg-porcelain);
-  border: 1px solid var(--border-strong);
+.masthead-handle {
   font-size: 0.74rem;
-  font-weight: 700;
-  color: var(--ink-dark);
-  transition: background-color 140ms ease, transform 80ms ease;
-}
-
-.masthead-cv-btn:active {
-  transform: scale(0.98);
+  font-weight: 600;
+  color: var(--ink-dark-muted);
+  white-space: nowrap;
 }
 
 .nav-list {
@@ -180,7 +169,7 @@ button {
   .masthead-top {
     min-height: 56px;
   }
-  .masthead-cv-btn {
+  .masthead-handle {
     display: none;
   }
   .nav-list {
@@ -294,19 +283,19 @@ button {
 
 /* Hero Section */
 .hero-band {
-  padding: 36px 0 0;
+  padding: 24px 0 0;
 }
 
 @media (min-width: 768px) {
   .hero-band {
-    padding: 56px 0 0;
+    padding: 52px 0 0;
   }
 }
 
 .hero-layout {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 28px;
+  gap: 24px;
   align-items: center;
 }
 
@@ -318,7 +307,7 @@ button {
 }
 
 .hero-bio-card {
-  margin-top: 20px;
+  margin-top: 18px;
   padding: 18px 20px;
   border-radius: 14px;
   background-color: var(--bg-card);
@@ -344,36 +333,7 @@ button {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  margin-top: 22px;
-}
-
-.hero-jump-row {
-  margin-top: 10px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 10px;
-  font-size: 0.8rem;
-  color: var(--ink-dark-muted);
-}
-
-.hero-jump-label {
-  font-weight: 600;
-}
-
-.hero-jump-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  font-weight: 700;
-  color: var(--ink-dark);
-  text-decoration: underline;
-  text-underline-offset: 4px;
-  transition: color 140ms ease;
-}
-
-.hero-jump-link:hover {
-  color: var(--ink-accent);
+  margin-top: 20px;
 }
 
 .btn {
