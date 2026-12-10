@@ -648,6 +648,206 @@ button {
   color: var(--ink-dark-muted);
 }
 
+.about-connect {
+  margin-top: 26px;
+  padding-top: 22px;
+  border-top: 1px solid var(--border-dark);
+}
+
+.social-links-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.social-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background-color: var(--ivory-200);
+  border: 1px solid var(--border-dark);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-dark);
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 90ms ease;
+}
+
+.social-chip:active {
+  transform: scale(0.98);
+}
+
+.social-chip:hover {
+  background-color: var(--wine-850);
+  border-color: var(--wine-850);
+  color: var(--ink-light);
+}
+
+.social-chip-accent {
+  background-color: var(--wine-850);
+  border-color: var(--wine-850);
+  color: var(--ink-light);
+}
+
+.social-chip-accent:hover {
+  background-color: var(--ink-dark);
+  border-color: var(--ink-dark);
+}
+
+.social-chip-dark {
+  background-color: var(--wine-900);
+  border-color: var(--border-light);
+  color: var(--ink-light);
+}
+
+.social-chip-dark:hover {
+  background-color: var(--blush);
+  border-color: var(--blush);
+  color: var(--ink-dark);
+}
+
+/* About Me Profile Screenshot Cards (IG & TikTok) */
+.about-profiles-block {
+  margin-top: 36px;
+  padding-top: 28px;
+  border-top: 1px solid var(--border-dark);
+}
+
+.profile-cards-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+@media (min-width: 780px) {
+  .profile-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+  }
+}
+
+.profile-social-card {
+  display: grid;
+  grid-template-columns: 118px 1fr;
+  gap: 16px;
+  align-items: center;
+  padding: 14px;
+  border-radius: 16px;
+  background-color: var(--ivory-200);
+  border: 1px solid var(--border-dark);
+  min-width: 0;
+}
+
+@media (min-width: 480px) {
+  .profile-social-card {
+    grid-template-columns: 136px 1fr;
+    gap: 20px;
+    padding: 18px;
+  }
+}
+
+.profile-shot-btn {
+  position: relative;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  display: block;
+  text-align: center;
+}
+
+.profile-phone {
+  width: 100%;
+  transition: transform 220ms var(--spring-ease);
+}
+
+.profile-shot-btn:hover .profile-phone,
+.profile-shot-btn:focus-visible .profile-phone {
+  transform: translateY(-2px);
+}
+
+.shot-zoom-label {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--wine-750);
+}
+
+.profile-card-body {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.profile-card-tag {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--wine-750);
+}
+
+.profile-card-title {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--ink-dark);
+}
+
+.profile-card-handle {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-dark-muted);
+}
+
+.profile-card-bio {
+  margin: 4px 0 8px;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--ink-dark);
+}
+
+.profile-card-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+  padding: 8px 0;
+  border-top: 1px solid var(--border-dark);
+  border-bottom: 1px solid var(--border-dark);
+  margin-bottom: 10px;
+}
+
+.profile-card-stats strong {
+  display: block;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.05;
+  color: var(--wine-850);
+}
+
+.profile-card-stats span {
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-dark-muted);
+}
+
+.profile-card-cta {
+  width: 100%;
+  padding: 8px 14px;
+  font-size: 0.78rem;
+}
+
 /* Tools & Software Grid with Real Icons */
 .tools-block {
   margin-top: 36px;
@@ -946,16 +1146,53 @@ button {
   justify-content: center;
 }
 
+.case-visual-dual {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  align-items: start;
+  width: 100%;
+  max-width: 390px;
+  margin: 0 auto;
+}
+
+.case-phone-btn {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.case-phone-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--blush);
+}
+
 .case-phone {
   width: 205px;
   transition: transform 280ms var(--spring-ease);
 }
 
-.case-row:hover .case-phone {
+.case-visual-dual .case-phone {
+  width: 100%;
+  max-width: 185px;
+}
+
+.case-row:hover .case-phone,
+.case-phone-btn:hover .case-phone,
+.case-phone-btn:focus-visible .case-phone {
   transform: translateY(-2px);
 }
 
-.case-row:hover .case-phone .phone-screen img {
+.case-row:hover .case-phone .phone-screen img,
+.case-phone-btn:hover .case-phone .phone-screen img {
   transform: scale(1.025);
 }
 
@@ -1096,6 +1333,21 @@ button {
   margin: 12px 0 0;
   font-size: 0.94rem;
   color: var(--ink-light-muted);
+}
+
+.footer-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.footer-actions .hero-cta-row {
+  margin-top: 0;
+}
+
+.footer-social-row {
+  gap: 8px;
 }
 
 .footer-bottom {
@@ -1247,6 +1499,12 @@ button {
   margin: 0;
   font-size: 0.76rem;
   color: #52525b;
+}
+
+.cv-head a {
+  color: #18181b;
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 .cv-sec {
