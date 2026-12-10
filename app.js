@@ -181,6 +181,30 @@
     spySections.forEach((sec) => spyObserver.observe(sec));
   }
 
+  // 2c. Exact sticky-header offset scrolling for anchor links
+  const masthead = document.querySelector('.masthead');
+  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener('click', (event) => {
+      const hash = anchor.getAttribute('href');
+      if (!hash || hash === '#') return;
+      const target = document.querySelector(hash);
+      if (!target) return;
+      event.preventDefault();
+      const headerHeight = masthead ? masthead.getBoundingClientRect().height : 0;
+      const top =
+        hash === '#top'
+          ? 0
+          : Math.max(0, target.getBoundingClientRect().top + window.scrollY - headerHeight);
+      window.scrollTo({
+        top,
+        behavior: prefersReduced ? 'auto' : 'smooth'
+      });
+      if (history.replaceState) {
+        history.replaceState(null, '', hash);
+      }
+    });
+  });
+
   // 3. Showcase category filtering with spring card transition
   const filterTabs = document.querySelectorAll('.filter-tab');
   const cards = document.querySelectorAll('.phone-card');

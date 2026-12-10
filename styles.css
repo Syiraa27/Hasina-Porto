@@ -23,6 +23,23 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+@media (min-width: 680px) {
+  html {
+    scroll-padding-top: 64px;
+  }
+}
+
+[id] {
+  scroll-margin-top: 90px;
+}
+
+@media (min-width: 680px) {
+  [id] {
+    scroll-margin-top: 64px;
+  }
 }
 
 body {
