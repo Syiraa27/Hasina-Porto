@@ -26,9 +26,10 @@
   );
   updateScrollProgress();
 
-  // 2. Film-develop moment + tabular metric count-up
+  // 2. Film-develop moment, scroll-reveal choreography + tabular metric count-up
   const developEls = document.querySelectorAll('[data-develop]');
   const countEls = document.querySelectorAll('[data-count-to]');
+  const revealEls = document.querySelectorAll('[data-reveal]');
 
   function animateCounter(el) {
     if (el.dataset.counted === '1') return;
@@ -62,6 +63,22 @@
   }
 
   if ('IntersectionObserver' in window && !prefersReduced) {
+    document.documentElement.classList.add('has-reveal');
+
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-revealed');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
+    );
+
+    revealEls.forEach((el) => revealObserver.observe(el));
+
     const developObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -90,6 +107,7 @@
 
     countEls.forEach((el) => countObserver.observe(el));
   } else {
+    revealEls.forEach((el) => el.classList.add('is-revealed'));
     developEls.forEach((el) => el.classList.add('is-developed'));
     countEls.forEach((el) => animateCounter(el));
   }
