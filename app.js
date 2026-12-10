@@ -26,9 +26,27 @@
   );
   updateScrollProgress();
 
-  // 2. Film-develop moment, scroll-reveal choreography + tabular metric count-up
+  // 2. Film-develop moment, scroll-reveal choreography (<Series> stagger) + tabular metric count-up
   const developEls = document.querySelectorAll('[data-develop]');
   const countEls = document.querySelectorAll('[data-count-to]');
+
+  // Assign deterministic stagger delays to grids for Remotion-style sequenced entrance
+  const staggerGroups = [
+    ['.brand-item', 22, 220],
+    ['.tool-card', 30, 210],
+    ['.service-card', 55, 165],
+    ['.phone-card', 40, 280],
+    ['.cred-item', 45, 180]
+  ];
+  staggerGroups.forEach(([selector, stepMs, maxMs]) => {
+    document.querySelectorAll(selector).forEach((el, idx) => {
+      if (!el.hasAttribute('data-reveal')) {
+        el.setAttribute('data-reveal', '');
+      }
+      el.style.setProperty('--reveal-delay', `${Math.min(idx * stepMs, maxMs)}ms`);
+    });
+  });
+
   const revealEls = document.querySelectorAll('[data-reveal]');
 
   function animateCounter(el) {
@@ -74,7 +92,7 @@
           }
         });
       },
-      { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
+      { threshold: 0.06, rootMargin: '0px 0px -16px 0px' }
     );
 
     revealEls.forEach((el) => revealObserver.observe(el));
@@ -112,9 +130,77 @@
     countEls.forEach((el) => animateCounter(el));
   }
 
-  // 3. Showcase category filtering
+  // 2b. Subtle hero portrait micro-parallax & navigation scroll-spy
+  const heroPortraitImg = document.querySelector('.hero-portrait-wrap img');
+  if (heroPortraitImg && !prefersReduced) {
+    let parallaxTick = false;
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!parallaxTick) {
+          parallaxTick = true;
+          requestAnimationFrame(() => {
+            parallaxTick = false;
+            const y = window.scrollY || 0;
+            if (y < 700) {
+              const offset = Math.min(10, y * 0.02);
+              heroPortraitImg.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0) scale(1.02)`;
+            }
+          });
+        }
+      },
+      { passive: true }
+    );
+  }
+
+  const navLinks = document.querySelectorAll('.nav-link[href^="#"]');
+  const spySections = Array.from(navLinks)
+    .map((link) => document.querySelector(link.getAttribute('href')))
+    .filter(Boolean);
+
+  if ('IntersectionObserver' in window && spySections.length) {
+    const spyObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = `#${entry.target.id}`;
+            navLinks.forEach((link) => {
+              const active = link.getAttribute('href') === id;
+              link.classList.toggle('is-active', active);
+              if (active) {
+                link.setAttribute('aria-current', 'location');
+              } else {
+                link.removeAttribute('aria-current');
+              }
+            });
+          }
+        });
+      },
+      { rootMargin: '-35% 0px -55% 0px', threshold: 0 }
+    );
+    spySections.forEach((sec) => spyObserver.observe(sec));
+  }
+
+  // 3. Showcase category filtering with spring card transition
   const filterTabs = document.querySelectorAll('.filter-tab');
   const cards = document.querySelectorAll('.phone-card');
+
+  function syncAudioState(card, isActive) {
+    card.classList.toggle('is-audio-active', isActive);
+    const caption = card.querySelector('.phone-caption');
+    if (!caption) return;
+    let badge = caption.querySelector('.phone-audio-state');
+    if (isActive) {
+      if (!badge) {
+        badge = document.createElement('span');
+        badge.className = 'phone-audio-state';
+        badge.textContent = 'Audio Aktif';
+        caption.appendChild(badge);
+      }
+    } else if (badge) {
+      badge.remove();
+    }
+  }
 
   filterTabs.forEach((tab) => {
     tab.addEventListener('click', () => {
@@ -131,10 +217,18 @@
         const cats = (card.dataset.category || '').split(' ');
         const show = target === 'all' || cats.includes(target);
         card.hidden = !show;
+        if (show) {
+          card.classList.add('is-revealed');
+          card.classList.remove('is-filtering');
+          void card.offsetWidth;
+          card.classList.add('is-filtering');
+        }
         const vid = card.querySelector('video');
         if (vid) {
           if (!show) {
             vid.pause();
+            vid.muted = true;
+            syncAudioState(card, false);
           } else if (vid.autoplay) {
             vid.play().catch(() => {});
           }
@@ -143,17 +237,52 @@
     });
   });
 
-  // 4. Keep only one unmuted video playing audio at a time
+  // 4. Keep only one unmuted video playing audio at a time + real audio state indicator
   const videos = document.querySelectorAll('.phone-screen video');
   videos.forEach((vid) => {
     vid.addEventListener('volumechange', () => {
+      const parentCard = vid.closest('.phone-card');
       if (!vid.muted) {
         videos.forEach((other) => {
           if (other !== vid) {
             other.muted = true;
+            const otherCard = other.closest('.phone-card');
+            if (otherCard) syncAudioState(otherCard, false);
           }
         });
+        if (parentCard) syncAudioState(parentCard, true);
+      } else if (parentCard) {
+        syncAudioState(parentCard, false);
       }
+    });
+  });
+
+  // 4b. Copy email button with live feedback
+  document.querySelectorAll('[data-copy-email]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const email = btn.dataset.copyEmail || '';
+      const defaultLabel = btn.dataset.copyDefault || btn.textContent;
+      if (!email) return;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(email);
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = email;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+        }
+        btn.textContent = 'Email Disalin';
+      } catch (_) {
+        window.location.href = `mailto:${email}`;
+      }
+      setTimeout(() => {
+        btn.textContent = defaultLabel;
+      }, 2200);
     });
   });
 
