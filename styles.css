@@ -1296,6 +1296,36 @@ button {
   color: var(--ink-dark-muted);
 }
 
+.cred-actions {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cred-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-dark);
+  transition: background-color 150ms ease, border-color 150ms ease, transform 90ms ease;
+}
+
+.cred-btn:active {
+  transform: scale(0.98);
+}
+
+.cred-btn:hover {
+  background-color: var(--bg-champagne-soft);
+  border-color: var(--border-strong);
+}
+
 /* Footer */
 .footer-grid {
   display: flex;

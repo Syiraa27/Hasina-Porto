@@ -183,9 +183,19 @@
       lightboxDialog.classList.remove('is-doc');
       lightboxCv.hidden = true;
       lightboxExternal.hidden = true;
+      lightboxImg.onload = () => {
+        if (lightboxImg.naturalWidth > lightboxImg.naturalHeight) {
+          lightboxDialog.classList.add('is-doc');
+        } else {
+          lightboxDialog.classList.remove('is-doc');
+        }
+      };
       lightboxImg.src = src;
       lightboxImg.alt = title;
       lightboxImg.hidden = false;
+      if (lightboxImg.complete && lightboxImg.naturalWidth > lightboxImg.naturalHeight) {
+        lightboxDialog.classList.add('is-doc');
+      }
     }
 
     lightbox.hidden = false;
