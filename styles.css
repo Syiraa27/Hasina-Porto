@@ -127,13 +127,6 @@ button {
   flex-shrink: 0;
 }
 
-.masthead-handle {
-  font-size: 0.74rem;
-  font-weight: 600;
-  color: var(--ink-dark-muted);
-  white-space: nowrap;
-}
-
 .nav-list {
   display: flex;
   align-items: center;
@@ -185,9 +178,6 @@ button {
   }
   .masthead-top {
     min-height: 56px;
-  }
-  .masthead-handle {
-    display: none;
   }
   .nav-list {
     border-top: 0;
@@ -998,13 +988,6 @@ button {
   font-size: 0.82rem;
   color: var(--ink-dark-muted);
   line-height: 1.5;
-}
-
-.services-cta-bar {
-  margin-top: 18px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
 }
 
 /* Filter Bar & Phone Showcase */

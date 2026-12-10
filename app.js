@@ -387,7 +387,7 @@
       openLightbox({
         type: 'cv',
         title: 'CV ATS — Hasina Aldhea Hikmatul Islam',
-        caption: 'Format ATS-friendly 1 halaman A4 (bebas watermark).',
+        caption: 'Dokumen CV format ATS 1 halaman A4.',
         triggerEl: el
       });
     });
