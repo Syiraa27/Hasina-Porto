@@ -139,38 +139,31 @@
     });
   });
 
-  // 5. Responsive Bottom Sheet / Lightbox modal (Images & CV PDF)
+  // 5. Responsive Bottom Sheet / Lightbox modal (Images & ATS CV Sheet)
   const lightbox = document.getElementById('lightbox');
   const lightboxDialog = document.getElementById('lightbox-dialog');
   const lightboxImg = document.getElementById('lightbox-img');
-  const lightboxFrame = document.getElementById('lightbox-frame');
+  const lightboxCv = document.getElementById('lightbox-cv');
   const lightboxTitle = document.getElementById('lightbox-title');
   const lightboxCaption = document.getElementById('lightbox-caption');
   const lightboxExternal = document.getElementById('lightbox-external');
   const closeBtn = document.getElementById('lightbox-close');
   let lastTrigger = null;
 
-  function openLightbox({ type, src, externalHref, title, caption, triggerEl }) {
+  function openLightbox({ type, src, title, caption, triggerEl }) {
     lastTrigger = triggerEl || null;
     lightboxTitle.textContent = title;
     lightboxCaption.textContent = caption;
 
-    if (type === 'pdf') {
+    if (type === 'cv') {
       lightboxDialog.classList.add('is-doc');
       lightboxImg.hidden = true;
       lightboxImg.src = '';
-      lightboxFrame.src = src;
-      lightboxFrame.hidden = false;
-      if (externalHref) {
-        lightboxExternal.href = externalHref;
-        lightboxExternal.hidden = false;
-      } else {
-        lightboxExternal.hidden = true;
-      }
+      lightboxCv.hidden = false;
+      lightboxExternal.hidden = false;
     } else {
       lightboxDialog.classList.remove('is-doc');
-      lightboxFrame.hidden = true;
-      lightboxFrame.src = '';
+      lightboxCv.hidden = true;
       lightboxExternal.hidden = true;
       lightboxImg.src = src;
       lightboxImg.alt = title;
@@ -187,8 +180,7 @@
     lightboxDialog.classList.remove('is-doc');
     lightboxImg.src = '';
     lightboxImg.hidden = true;
-    lightboxFrame.src = '';
-    lightboxFrame.hidden = true;
+    lightboxCv.hidden = true;
     lightboxExternal.hidden = true;
     document.body.style.overflow = '';
     if (lastTrigger) {
@@ -209,14 +201,12 @@
     });
   });
 
-  document.querySelectorAll('[data-pdf-src]').forEach((el) => {
+  document.querySelectorAll('[data-cv-trigger]').forEach((el) => {
     el.addEventListener('click', () => {
       openLightbox({
-        type: 'pdf',
-        src: el.dataset.pdfSrc,
-        externalHref: el.dataset.pdfLink || '',
-        title: el.dataset.pdfTitle || 'Dokumen CV',
-        caption: el.dataset.pdfCaption || '',
+        type: 'cv',
+        title: 'CV ATS — Hasina Aldhea Hikmatul Islam',
+        caption: 'Format ATS-friendly 1 halaman A4 (bebas watermark).',
         triggerEl: el
       });
     });
